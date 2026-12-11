@@ -29,6 +29,8 @@ DEPTH = "0000060"
 HEIGHT = "0000059"
 
 CONFIGURATOR_NAME = "Konfigurator"
+GAMBIO_NAME = "Gambio"
+SHOP_NAME = "Shop"
 SHOP_JSONLD_NAME = "Shop + JSON-LD"
 PRICE_NAME = "Listenpreise"
 BSVP_CORE_NAME = "BSVP Core"

@@ -12,13 +12,14 @@ import traceback
 from apscheduler.schedulers.background import BackgroundScheduler
 from modules.constants import GENERAL_CONFIG_FILE, MANUFACTURER_ENDING, \
     MANUFACTURER_INFO_ENDING, PRODUCT_ENDING, \
-    CONFIGURATOR_NAME, SHOP_JSONLD_NAME, PRICE_NAME, BSVP_CORE_NAME, \
+    CONFIGURATOR_NAME, GAMBIO_NAME, SHOP_JSONLD_NAME, PRICE_NAME, BSVP_CORE_NAME, \
     DATA_DIRECTORY
 from modules.parser.gpsr import gpsr_load_configs
 
 from modules.parser.prod import parse_product
 from modules.parser.ilugg import parse_manufacturer_information
 from modules.exporter.configurator import ConfiguratorExporter
+from modules.exporter.gambio import GambioExporter
 from modules.exporter.shop_jsonld import ShopJsonLDExporter
 from modules.exporter.price import PriceExporter
 from modules.exporter.bsvp_core import BsvpCoreExporter
@@ -85,6 +86,14 @@ class Runner:
                 "stopping": False,
                 "log": [],
                 "name": CONFIGURATOR_NAME
+            },
+            "gambio": {
+                "module": GambioExporter(self.manufacturers),
+                "scheduled": False,
+                "running": False,
+                "stopping": False,
+                "log": [],
+                "name": GAMBIO_NAME
             },
             "shop_jsonld": {
                 "module": ShopJsonLDExporter(self.manufacturers),

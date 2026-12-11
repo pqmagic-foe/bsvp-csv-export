@@ -147,6 +147,19 @@ Kombinationen von Werten können angegeben werden, sie müssen es aber nicht. De
 der Bezeichung der Spalte in der CSV Datei. Als Wert werden ein Separator (Bsp. `"|"`) und Feldnamen bzw. Attribut-IDs
 in einer Liste (eckige Klammern) angegeben.
 
+### Gambio
+
+Der Gambio Export übernimmt die Konfiguration aus der `Shop.json`, sowie die `Formatierungen.yaml`, die auch vom
+Konfigurator Export genutzt wird (siehe weiter unten). Außerdem können die zu exportieren technischen Daten in der
+`Gambio.json` als Objekt festgelegt werden, mit der ID als Bezeichner und dem Namen in der CSV als Wert:
+
+```json
+{
+  "0000003": "Gerät ist abschließbar",
+  "0000011": "Anordnung Kälteaggregat"
+}
+```
+
 ### Preis
 
 Der Preis Exporter besitzt keine weiteren Einstellungen, er exportiert legiglich Artikelnummer, -name und Preis.
